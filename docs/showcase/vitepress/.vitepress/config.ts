@@ -11,7 +11,8 @@ export default defineConfig({
   cleanUrls: false,
   vite: { resolve: { dedupe: ['vitepress', 'vue'] } },
   themeConfig: {
-    siteTitle: 'Mailord',
+    siteTitle: false,
+    logoLink: { link: '/mailord-demo/', target: '_self' },
     mobileMenuLabel: 'Navegación del escaparate',
     sidebar: [
       {

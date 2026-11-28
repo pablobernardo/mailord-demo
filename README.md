@@ -15,7 +15,8 @@ puedes seguir los pasos de revisión local.
 | Por dónde empezar y qué flujos están verificados | [Guía de evaluación](https://pablobernardo.github.io/mailord-demo/docs/guia-de-evaluacion.html) |
 | Arquitectura y guías de usuario y desarrollo | [Documentación](https://pablobernardo.github.io/mailord-demo/docs/) |
 | Contrato HTTP, sin ejecutar operaciones | [Referencia OpenAPI](https://pablobernardo.github.io/mailord-demo/api/) |
-| Diapositivas de la defensa | [Presentación en PDF](https://pablobernardo.github.io/mailord-demo/slides/presentacion.pdf) |
+| Diapositivas de la defensa | [Presentación en PDF](https://pablobernardo.github.io/mailord-demo/slides/) |
+| Vídeo introductorio al TFM | [Vídeo en YouTube](https://pablobernardo.github.io/mailord-demo/video/) |
 
 ## Revisar en local
 
@@ -48,5 +49,6 @@ GitHub Pages sirve solo `site/`. Quien mantenga el escaparate puede seguir el
 [procedimiento de publicación](docs/publication.md) para revisar los cambios y
 lanzar el despliegue manual desde `main`.
 
-El profesor recibe por un canal privado la invitación al repositorio original,
-su enlace directo y la revisión exacta que debe evaluar.
+La portada incluye un acceso al repositorio original. Para abrirlo se necesita
+una cuenta de GitHub con permiso. La invitación y la revisión exacta que debe
+evaluar el profesor se comparten por separado.

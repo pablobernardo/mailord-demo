@@ -7,6 +7,37 @@
   <title>Mailord · Trabajo de Fin de Máster</title>
   <link rel="icon" href="./slides/mailord-symbol-white.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/showcase.css">
+  <style>
+    .showcase-hero .showcase-actions { gap: .5rem; }
+    .showcase-hero .showcase-actions .showcase-button { gap: .375rem; padding-inline: clamp(.55rem, 2vw, 1rem); }
+    .hero-action-icon { inline-size: .9em; block-size: .9em; flex: none; }
+    @media (max-width: 440px) {
+      .showcase-hero .showcase-actions .showcase-button { font-size: .9rem; padding-inline: .45rem; }
+    }
+    @media (max-width: 380px) {
+      .showcase-hero .showcase-actions { gap: .375rem; }
+      .showcase-hero .showcase-actions .showcase-button { font-size: .8125rem; gap: .2rem; padding-inline: .3rem; }
+    }
+    .evaluator-access { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin-block: 0 clamp(1.5rem, 4vw, 2.75rem); }
+    .evaluator-access h2 { margin: .2rem 0 .45rem; font-size: 1.25rem; line-height: 1.3; }
+    .evaluator-access p:not(.showcase-kicker) { margin: 0; }
+    .video-section { padding-block: clamp(1.65rem, 4vw, 2.8rem); border-bottom: 1px solid var(--showcase-line); scroll-margin-top: 1rem; }
+    .video-section h2 { margin: .15rem 0 .35rem; font-size: clamp(1.65rem, 3vw, 2.3rem); line-height: 1.2; letter-spacing: -.035em; }
+    .video-intro { margin: 0 0 1.15rem; color: var(--showcase-muted); }
+    .video-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.3rem); align-items: start; }
+    .video-cover { position: relative; isolation: isolate; display: flex; width: 100%; min-width: 0; aspect-ratio: 16 / 9; align-items: flex-end; min-height: 13rem; padding: clamp(.9rem, 3vw, 1.65rem); overflow: hidden; border: 1px solid var(--showcase-line); border-radius: .5rem; background: var(--showcase-deep); }
+    .video-graphic { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; color: var(--showcase-line); }
+    .video-cover-copy { background: var(--showcase-deep); max-width: 36ch; padding: .65rem .75rem; border-radius: .35rem; }
+    .video-cover-copy p { margin: .45rem 0 0; color: var(--showcase-muted); font-size: .875rem; }
+    .video-cover .showcase-button { font-family: inherit; font-size: .95rem; cursor: pointer; }
+    .video-cover .showcase-button svg { width: .9rem; height: .9rem; }
+    .video-cover iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--showcase-deep); }
+    .video-external { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .35rem; text-underline-offset: .2em; }
+    @media (max-width: 680px) {
+      .video-grid { grid-template-columns: minmax(0, 1fr); }
+      .video-cover { min-height: 12rem; }
+    }
+  </style>
 </head>
 <body class="showcase-screen showcase-home">
   <!-- showcase-shell:start -->
@@ -16,12 +47,10 @@
       <a class="showcase-brand" href="/mailord-demo/"><img src="/mailord-demo/slides/mailord-logo-white.svg" alt="Mailord · Inicio"></a>
     <nav aria-label="Navegación del escaparate">
       <ul class="showcase-nav-list">
-        <li><a href="/mailord-demo/" aria-current="page">Inicio</a></li>
         <li><a href="/mailord-demo/docs/">Documentación</a></li>
-        <li><a href="/mailord-demo/docs/user-guide/">Usuario</a></li>
-        <li><a href="/mailord-demo/docs/developer-guide/">Desarrollo</a></li>
         <li><a href="/mailord-demo/api/">API</a></li>
-        <li><a href="/mailord-demo/slides/presentacion.pdf">Presentación (PDF)</a></li>
+        <li><a href="/mailord-demo/slides/">Presentación (PDF)</a></li>
+        <li><a href="/mailord-demo/video/">Vídeo en YouTube</a></li>
       </ul>
     </nav>
     </div>
@@ -34,8 +63,18 @@
         <h1 id="titulo">Correo multitienda.<br>Un núcleo común.</h1>
         <p class="showcase-lead">Mailord separa las reglas de correo del transporte: cada tienda mantiene su contexto y Mail Core registra qué se prepara, qué se envía y qué resultado se observa.</p>
         <div class="showcase-actions">
-          <a class="showcase-button" href="./docs/guia-de-evaluacion.html">Empezar la evaluación <span aria-hidden="true">↗</span></a>
-          <a class="showcase-button showcase-button-secondary" href="./slides/presentacion.pdf">Ver presentación (PDF)</a>
+          <a class="showcase-button" href="./docs/guia-de-evaluacion.html">
+            <svg class="hero-action-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="12" height="14" rx="2"/><path d="m7 10 2 2 4-4"/></svg>
+            Evaluación
+          </a>
+          <a class="showcase-button showcase-button-secondary" href="./slides/" aria-label="Presentación (PDF)">
+            <svg class="hero-action-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4h14v9H3zm7 9v4m-3 0h6"/></svg>
+            Presentación
+          </a>
+          <a class="showcase-button showcase-button-secondary" href="#video">
+            <svg class="hero-action-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 4 10 6-10 6z"/></svg>
+            Vídeo
+          </a>
         </div>
       </div>
       <aside class="showcase-flow" aria-labelledby="flujo">
@@ -49,6 +88,43 @@
       </aside>
     </section>
 
+    <section id="video" class="video-section" aria-labelledby="titulo-video" tabindex="-1">
+      <p class="showcase-kicker">Por dónde empezar</p>
+      <h2 id="titulo-video">Vídeo de presentación</h2>
+      <p class="video-intro">Una introducción al TFM y a la arquitectura de correo multitienda de Mailord.</p>
+      <div class="video-grid">
+        <div>
+          <div class="video-cover">
+            <svg class="video-graphic" viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+              <g fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M0 74h640M0 134h640M0 194h640M0 254h640M0 314h640M74 0v360m60-360v360m60-360v360m60-360v360m60-360v360m60-360v360m60-360v360m60-360v360m60-360v360m60-360v360"/>
+                <path d="M238 82h190v120H238z M238 82l95 69 95-69" stroke="var(--showcase-accent)" stroke-width="3"/>
+                <path d="M428 144h64v-36h75m-329 32h-57v41h-75m322-6h46v49h49" stroke="var(--showcase-muted)"/>
+                <circle cx="567" cy="108" r="7"/><circle cx="106" cy="181" r="7"/><circle cx="523" cy="224" r="7"/>
+              </g>
+            </svg>
+            <div class="video-cover-copy">
+              <a class="showcase-button" id="reproducir" href="./video/" aria-describedby="estado-video">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 1.5 14 8 4 14.5z"/></svg>
+                Reproducir
+              </a>
+              <p id="estado-video" role="status">El reproductor de YouTube se carga al pulsar.</p>
+            </div>
+          </div>
+          <a class="video-external" href="./video/">Abrir en YouTube</a>
+        </div>
+        <aside class="showcase-flow" aria-labelledby="guion-video">
+          <h3 id="guion-video" class="showcase-kicker">Sobre este vídeo</h3>
+          <ol>
+            <li><span>01</span><div><strong>Presentación del TFM</strong><p>Este primer vídeo introduce la arquitectura de correo multitienda de Mailord.</p></div></li>
+            <li><span>02</span><div><strong>Cómo se prepara la demo</strong><p>El recorrido práctico usa datos de prueba y distingue preparar una campaña de confirmar su envío.</p></div></li>
+            <li><span>03</span><div><strong>Qué se comprueba</strong><p>Mailpit permite comprobar la captura del mensaje en el laboratorio.</p></div></li>
+          </ol>
+          <p class="showcase-flow-note">Con esa captura local no se demuestra la entrega externa.</p>
+        </aside>
+      </div>
+    </section>
+
     <section class="showcase-resources" aria-labelledby="materiales">
       <div class="showcase-section-title">
         <h2 id="materiales">Materiales de evaluación</h2>
@@ -58,13 +134,62 @@
         <li><a href="./docs/user-guide/"><span class="showcase-kicker">01 / Operar</span><strong>Guía de usuario</strong><span>Acceso a Admin, tiendas, suscripciones y campaña local.</span><span aria-hidden="true" class="showcase-arrow">↗</span></a></li>
         <li><a href="./docs/developer-guide/"><span class="showcase-kicker">02 / Integrar</span><strong>Guía de desarrollo</strong><span>Responsabilidades, conectores y verificación del contrato.</span><span aria-hidden="true" class="showcase-arrow">↗</span></a></li>
         <li><a href="./api/"><span class="showcase-kicker">03 / Consultar</span><strong>Referencia API</strong><span>Contrato OpenAPI de solo lectura, sin servidor conectado.</span><span aria-hidden="true" class="showcase-arrow">↗</span></a></li>
-        <li><a href="./slides/presentacion.pdf"><span class="showcase-kicker">04 / Presentar</span><strong>Presentación de la defensa (PDF)</strong><span>13 diapositivas sobre diseño, decisiones y evidencia local.</span><span aria-hidden="true" class="showcase-arrow">↗</span></a></li>
+        <li><a href="./slides/"><span class="showcase-kicker">04 / Presentar</span><strong>Presentación de la defensa (PDF)</strong><span>13 diapositivas sobre diseño, decisiones y evidencia local.</span><span aria-hidden="true" class="showcase-arrow">↗</span></a></li>
       </ul>
     </section>
+
+    <section class="evaluator-access showcase-flow" aria-labelledby="repositorio-tfm">
+      <div>
+        <p class="showcase-kicker">Acceso para el evaluador</p>
+        <h2 id="repositorio-tfm">Repositorio original del TFM</h2>
+        <p>Solo para cuentas de GitHub con acceso.</p>
+      </div>
+      <a class="showcase-button" href="https://github.com/pablobernardo/mailord">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+        Acceder al repositorio
+      </a>
+    </section>
   </main>
-  <footer class="showcase-footer showcase-container">
-    <p>Escaparate estático del TFM. El acceso al código y a las evidencias privadas se facilita por separado.</p>
-    <a href="./slides/presentacion.pdf">Presentación (PDF)</a>
+  <!-- showcase-footer:start -->
+  <footer class="showcase-footer showcase-container" aria-label="Pie del escaparate">
+<p>Escaparate estático del TFM. El acceso al código y a las evidencias privadas se facilita por separado.</p>
+<div class="showcase-footer-links">
+  <a href="/mailord-demo/slides/" target="_self">Presentación (PDF)</a>
+  <a href="/mailord-demo/video/" target="_self">Vídeo en YouTube</a>
+</div>
   </footer>
+  <!-- showcase-footer:end -->
+  <script>
+    const play = document.querySelector('#reproducir');
+    const status = document.querySelector('#estado-video');
+    let loading = false;
+    play.addEventListener('click', async event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (loading) return;
+      loading = true;
+      status.textContent = 'Cargando el reproductor…';
+      try {
+        const response = await fetch(play.href, { mode: 'same-origin', redirect: 'error' });
+        if (!response.ok) throw new Error('Video route unavailable');
+        const source = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const destination = source.querySelector('#video-destino')?.getAttribute('href') ?? '';
+        const videoId = /^https:\/\/youtu\.be\/([A-Za-z0-9_-]{11})$/.exec(destination)?.[1];
+        if (!videoId) throw new Error('Invalid YouTube link');
+        const frame = document.createElement('iframe');
+        frame.title = 'Presentación del TFM de Mailord en YouTube';
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        frame.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`;
+        const cover = play.closest('.video-cover');
+        cover.replaceChildren(frame);
+        frame.focus();
+      } catch {
+        status.textContent = 'No se pudo cargar el reproductor. Usa «Abrir en YouTube».';
+        loading = false;
+      }
+    });
+  </script>
 </body>
 </html>

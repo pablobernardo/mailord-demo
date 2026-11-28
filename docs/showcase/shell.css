@@ -225,6 +225,17 @@
 .showcase-arrow { position: absolute; inset: .9rem .85rem auto auto; color: var(--showcase-accent); }
 .showcase-footer { padding-block: 1.25rem 1.7rem; border-top: 1px solid var(--showcase-line); font-size: .86rem; }
 .showcase-footer p { margin: 0; color: var(--showcase-muted); }
+.showcase-footer-links { display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
+.showcase-footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+@media (max-width: 40rem) {
+  .showcase-footer-links { flex-direction: column; align-items: flex-start; }
+}
 
 .showcase-reference { padding-block: clamp(1.75rem, 5vw, 3.5rem) 1.75rem; }
 .showcase-reference h1 { font-size: clamp(2rem, 4vw, 3.4rem); margin-bottom: .75rem; }

@@ -65,7 +65,7 @@ touch "$work/npm-user-config" "$work/npm-global-config"
 
 rsync -a --exclude='node_modules/' --exclude='.vitepress/cache/' \
   --exclude='.vitepress/dist/' docs/showcase/vitepress/ "$build/"
-cp docs/showcase/Layout.vue docs/showcase/navigation.json "$work/showcase/"
+cp docs/showcase/Layout.vue docs/showcase/navigation.json docs/showcase/footer.html "$work/showcase/"
 cp -R docs/showcase/user-guide docs/showcase/developer-guide "$build/pages/"
 
 (
@@ -131,8 +131,8 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory "$preview"
 Abre [http://127.0.0.1:8080/mailord-demo/](http://127.0.0.1:8080/mailord-demo/).
 Para probar una actualización, sustituye las salidas seleccionadas **solo en
 esa copia temporal**. Después de reunir las tres salidas estáticas, aplica la
-portada y la navegación común a Inicio y API, sin tocar los bundles ni sus
-contratos. La navegación de VitePress se reúne durante su build.
+portada, la cabecera y el pie común a Inicio y API, sin tocar los bundles ni sus
+contratos. VitePress incorpora la misma navegación y el mismo pie durante su build.
 
 ```sh
 python3 docs/showcase/compose.py "$preview/mailord-demo"
@@ -144,15 +144,21 @@ Incorpora después únicamente los archivos que hayan pasado estas comprobacione
 - Abre la portada, las secciones, páginas interiores y recursos estáticos
   bajo `/mailord-demo/`. Comprueba enlaces directos en las dos guías y la
   presentación. Verifica que el menú móvil se abre con Intro y se cierra con
-  Escape, y que «Inicio» carga la portada real, no solo cambia la URL.
+  Escape, y que el logo carga la portada real, no solo cambia la URL.
 - Revisa el candidato servido, incluidos ejemplos, los archivos OpenAPI,
   mapas de código fuente y recursos no enlazados. No incluyas credenciales,
   datos reales, URLs internas, notas del ponente ni archivos inesperados.
 - Abre una operación GET y una POST en Swagger: no debe haber controles para
   ejecutarlas ni para introducir credenciales. Comprueba que el único acceso
-  al esquema es local. Abre `slides/presentacion.pdf` directamente y verifica
-  los diagramas de las páginas 6 y 9. Confirma que no se sirve `slides/index.html`
-  ni ningún recurso de `slides/assets/`.
+  al esquema es local. Abre `slides/` y verifica que redirige al PDF y que sus
+  diagramas de las páginas 6 y 9 se mantienen. No se debe servir el runtime
+  antiguo ni ningún recurso de `slides/assets/`.
+- Comprueba que `video/` abre el vídeo de YouTube y que la portada no conecta
+  con YouTube hasta pulsar «Reproducir». Para sustituir el vídeo, cambia el
+  destino de la redirección y del enlace de respaldo en `site/video/index.html`
+  a la misma URL corta de YouTube (`https://youtu.be/…`). El reproductor de la
+  portada obtiene el identificador de ese enlace. Revisa el vídeo antes de
+  compartirlo: un vídeo oculto en YouTube no es privado.
 - Describe el alcance de las pruebas con precisión. Una evidencia aislada no
   prueba el recorrido completo de extremo a extremo.
 
@@ -177,12 +183,15 @@ anterior de Slidev. Borrarlo del árbol final no lo elimina de los commits
 anteriores. Inspecciona el historial exacto que se subiría y prepara un
 historial público limpio solo con autorización separada.
 
-Invita al profesor al repositorio privado con acceso de lectura y envíale
-por un canal privado la URL directa y la revisión exacta (SHA o etiqueta).
-En el escaparate basta con indicar que ese acceso se facilita por separado.
-No publiques la URL privada, invitaciones ni credenciales. Si se automatiza
-la exportación, el build que lea material privado debe ejecutarse fuera de
-este repositorio y su salida debe revisarse antes de incorporarla.
+El botón de la portada puede mostrar la dirección del repositorio original;
+no concede acceso. Invita al profesor con permiso de lectura y envíale la
+revisión exacta (SHA o etiqueta) por un canal privado. No publiques invitaciones,
+credenciales ni material privado. Si se automatiza la exportación, el build que
+lea material privado debe ejecutarse fuera de este repositorio y su salida
+debe revisarse antes de incorporarla.
+
+El icono de GitHub de la portada procede de [Bootstrap Icons 1.13.1](https://github.com/twbs/icons/blob/v1.13.1/icons/github.svg).
+Su [aviso MIT](../site/licenses/bootstrap-icons-mit.txt) se distribuye en `site/licenses/`.
 
 ### Verifica los avisos de redistribución
 
@@ -236,10 +245,9 @@ c50b94bbc4f02394326fb7aed1f4fb693b3677f4b3d3344e0d6131808cbf281f  site/api/swagg
 CHECKSUMS
 ```
 
-## Pendiente: vídeo en la presentación
+## Vídeo de presentación
 
-El primer candidato ofrece el PDF, sin vídeo ni reproductor incrustado.
-Cuando se apruebe el vídeo, comprueba que el evaluador pueda abrirlo sin
-iniciar sesión. Usa un enlace separado y conserva el PDF como alternativa
-independiente. Revisa la grabación y sus capítulos sin notas del ponente ni
-material privado antes de añadir el enlace.
+El vídeo se puede abrir desde `video/` o reproducir en la portada; el PDF se
+mantiene independiente en `slides/`. Antes de sustituir el vídeo, verifica que
+pueda abrirse sin iniciar sesión y revisa la grabación y sus capítulos para
+excluir notas del ponente y material privado.

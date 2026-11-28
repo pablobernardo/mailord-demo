@@ -1,8 +1,22 @@
 [
-  {"id": "home", "label": "Inicio", "path": ""},
-  {"id": "docs", "label": "Documentación", "path": "docs/"},
-  {"id": "user", "label": "Usuario", "path": "docs/user-guide/"},
-  {"id": "developer", "label": "Desarrollo", "path": "docs/developer-guide/"},
-  {"id": "api", "label": "API", "path": "api/"},
-  {"id": "slides", "label": "Presentación (PDF)", "path": "slides/presentacion.pdf"}
+  {
+    "id": "docs",
+    "label": "Documentación",
+    "path": "docs/"
+  },
+  {
+    "id": "api",
+    "label": "API",
+    "path": "api/"
+  },
+  {
+    "id": "slides",
+    "label": "Presentación (PDF)",
+    "path": "slides/"
+  },
+  {
+    "id": "video",
+    "label": "Vídeo en YouTube",
+    "path": "video/"
+  }
 ]

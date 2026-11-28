@@ -1,19 +1,16 @@
 <script setup lang="ts">
 import DefaultTheme from 'vitepress/theme'
-import { useRoute } from 'vitepress'
-import { computed } from 'vue'
 import links from './navigation.json'
+import footerContent from './footer.html?raw'
 
-const route = useRoute()
-const section = computed(() => {
-  if (/\/user-guide(?:\/|$)/.test(route.path)) return 'user'
-  if (/\/developer-guide(?:\/|$)/.test(route.path)) return 'developer'
-  return 'docs'
-})
+const logoUrl = '/mailord-demo/slides/mailord-logo-white.svg'
 </script>
 
 <template>
   <DefaultTheme.Layout>
+    <template #nav-bar-title-before>
+      <img class="mailord-nav-logo" :src="logoUrl" alt="Mailord · Inicio">
+    </template>
     <template #nav-bar-content-after>
       <nav class="doc-showcase-nav" aria-label="Navegación del escaparate">
         <a
@@ -21,7 +18,7 @@ const section = computed(() => {
           :key="link.id"
           :href="'/mailord-demo/' + link.path"
           :target="link.path.startsWith('docs/') ? undefined : '_self'"
-          :aria-current="section === link.id ? 'location' : undefined"
+          :aria-current="link.id === 'docs' ? 'location' : undefined"
         >{{ link.label }}</a>
       </nav>
     </template>
@@ -32,9 +29,14 @@ const section = computed(() => {
           :key="link.id"
           :href="'/mailord-demo/' + link.path"
           :target="link.path.startsWith('docs/') ? undefined : '_self'"
-          :aria-current="section === link.id ? 'location' : undefined"
+          :aria-current="link.id === 'docs' ? 'location' : undefined"
         >{{ link.label }}</a>
       </nav>
+    </template>
+    <template #layout-bottom>
+      <div class="doc-showcase-footer">
+        <footer class="showcase-footer showcase-container" aria-label="Pie del escaparate" v-html="footerContent"></footer>
+      </div>
     </template>
   </DefaultTheme.Layout>
 </template>
@@ -53,6 +55,7 @@ const section = computed(() => {
   --vp-font-family-base: var(--showcase-sans);
   --vp-font-family-mono: var(--showcase-mono);
 }
+.mailord-nav-logo { display: block; width: 6.2rem; height: auto; }
 .doc-showcase-nav { display: none; }
 .doc-showcase-mobile { display: grid; }
 .doc-showcase-nav a, .doc-showcase-mobile a {
@@ -79,6 +82,9 @@ const section = computed(() => {
 .doc-showcase-mobile a { border-bottom: 1px solid var(--vp-c-divider); }
 @media (min-width: 48rem) {
   .doc-showcase-nav { display: flex; gap: .15rem; }
+}
+@media (min-width: 960px) {
+  .Layout:has(.VPSidebar) .doc-showcase-footer { padding-inline-start: var(--vp-sidebar-width); }
 }
 @media (min-width: 64rem) {
   .doc-showcase-nav { gap: .65rem; }
