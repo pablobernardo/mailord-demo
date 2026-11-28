@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2089" height="300" viewBox="-4 -4 2089 300">
+  <rect x="-4" y="-4" width="2089" height="300" rx="8" fill="#fff"/>
+  <defs>
+    <marker viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto" id="arrow">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334461" stroke="#334461" stroke-dasharray="1px, 0px"/>
+    </marker>
+  </defs>
+  <path d="M176,88.827L212,88.827" marker-end="url(#arrow)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M380,88.827L416,88.827" marker-end="url(#arrow)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M584.977,85.66L597.905,85.66Q604.977,85.66 604.977,78.589L604.977,47.461Q604.977,40.39 612.048,40.39L620.977,40.39" marker-end="url(#arrow)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M584.977,91.993L597.905,91.993Q604.977,91.993 604.977,99.064L604.977,130.192Q604.977,137.263 612.048,137.263L620.977,137.263" marker-end="url(#arrow)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M788.977,137.263L824.977,137.263" marker-end="url(#arrow)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M992.977,137.263L1039.68,137.263" marker-end="url(#arrow)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M1207.68,137.263L1258.867,137.263" marker-end="url(#arrow)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M1426.867,137.263L1467.352,137.263" marker-end="url(#arrow)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M1635.352,137.263L1671.352,137.263" marker-end="url(#arrow)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M584.977,242.847L620.977,242.847" marker-end="url(#arrow)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M788.977,242.847L824.977,242.847" marker-end="url(#arrow)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M992.977,242.847L1028.977,242.847" marker-end="url(#arrow)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M1218.383,242.847L1254.383,242.847" marker-end="url(#arrow)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M1431.352,242.847L1467.352,242.847" marker-end="url(#arrow)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M1635.352,236.747L1648.28,236.747Q1655.352,236.747 1655.352,229.676L1655.352,150.79Q1655.352,143.719 1662.423,143.719L1671.352,143.719" marker-end="url(#arrow)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M1635.352,248.947L1671.352,248.947" marker-end="url(#arrow)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M1864.336,140.491L1900.336,140.491" marker-end="url(#arrow)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <g transform="translate(94, 88.827)">
+    <rect x="-82" y="-19.5" width="164" height="39" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -8.5)">
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">Tienda</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(298, 88.827)">
+    <rect x="-82" y="-19.5" width="164" height="39" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -8.5)">
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">Conector PHP</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(502.488, 88.827)">
+    <rect x="-82.488" y="-19.5" width="164.977" height="39" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -8.5)">
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">API de Mail Core</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(706.977, 40.39)">
+    <rect x="-82" y="-28.39" width="164" height="56.78" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -17.39)">
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">Listas y</tspan><tspan x="0" y="1em" dy="1.1em">suscripciones</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(706.977, 137.263)">
+    <rect x="-82" y="-28.484" width="164" height="56.967" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -17.484)">
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">Campañas y</tspan><tspan x="0" y="1em" dy="1.1em">mensajes</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(910.977, 137.263)">
+    <rect x="-82" y="-19.5" width="164" height="39" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -8.5)">
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">Cola</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(1125.68, 137.263)">
+    <rect x="-82" y="-28.484" width="164" height="56.967" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -17.484)">
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">Servidor SMTP</tspan><tspan x="0" y="1em" dy="1.1em">configurable</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(1344.867, 137.263)">
+    <rect x="-82" y="-19.5" width="164" height="39" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -8.5)">
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">Destinatario</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(1553.352, 137.263)">
+    <rect x="-82" y="-19.684" width="164" height="39.367" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -8.684)">
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">Aperturas y clics</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(1769.844, 140.491)">
+    <rect x="-94.492" y="-19.684" width="188.984" height="39.367" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -8.684)">
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">Eventos de mensaje</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(502.977, 242.847)">
+    <rect x="-82" y="-19.5" width="164" height="39" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -8.5)">
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">Aviso de rebote</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(706.977, 242.847)">
+    <rect x="-82" y="-19.5" width="164" height="39" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -8.5)">
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">IMAP</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(910.977, 242.847)">
+    <rect x="-82" y="-28.39" width="164" height="56.78" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -17.39)">
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">Mensaje original</tspan><tspan x="0" y="1em" dy="1.1em">completo</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(1125.68, 242.847)">
+    <rect x="-92.703" y="-37.1" width="185.406" height="74.2" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -26.1)">
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">Ingesta y</tspan><tspan x="0" y="1em" dy="1.1em">persistencia en Mail</tspan><tspan x="0" y="2.1em" dy="1.1em">Core</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(1344.867, 242.847)">
+    <rect x="-86.484" y="-28.484" width="172.969" height="56.967" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -17.484)">
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">Correlación con el</tspan><tspan x="0" y="1em" dy="1.1em">mensaje saliente</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(1553.352, 242.847)">
+    <rect x="-82" y="-28.3" width="164" height="56.6" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -17.3)">
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">Clasificación y</tspan><tspan x="0" y="1em" dy="1.1em">acciones</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(1757.352, 248.947)">
+    <rect x="-82" y="-19.59" width="164" height="39.18" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -8.59)">
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">Supresiones</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(1986.336, 140.491)">
+    <rect x="-82" y="-19.5" width="164" height="39" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -8.5)">
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">Estadísticas</tspan></text>
+    </g>
+  </g>
+</svg>

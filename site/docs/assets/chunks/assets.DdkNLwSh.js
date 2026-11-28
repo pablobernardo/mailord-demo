@@ -1,0 +1,1 @@
+var e=`/mailord-demo/docs/assets/arquitectura.B3YOv_NL.svg`,t=`/mailord-demo/docs/assets/modelo-de-dominio.SR_M_Ox7.svg`;export{e as n,t};

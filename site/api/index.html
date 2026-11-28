@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Referencia de la API · Mailord</title>
+  <link rel="stylesheet" href="./swagger-ui.css">
+  <style>
+    .reference { max-width: 1420px; margin: auto; padding: 20px; font-family: system-ui, sans-serif; }
+    #swagger-ui button.authorization__btn { display: none; }
+  </style>
+  <script defer src="./swagger-ui-bundle.js"></script>
+  <script defer src="./referencia.js"></script>
+  <link rel="stylesheet" href="/mailord-demo/assets/showcase.css">
+</head>
+<body class="showcase-screen showcase-api">
+  <!-- showcase-shell:start -->
+  <a class="showcase-skip" href="#contenido">Saltar al contenido</a>
+  <header class="showcase-header">
+    <div class="showcase-header-inner">
+      <a class="showcase-brand" href="/mailord-demo/"><img src="/mailord-demo/slides/mailord-logo-white.svg" alt="Mailord · Inicio"></a>
+    <nav aria-label="Navegación del escaparate">
+      <ul class="showcase-nav-list">
+        <li><a href="/mailord-demo/">Inicio</a></li>
+        <li><a href="/mailord-demo/docs/">Documentación</a></li>
+        <li><a href="/mailord-demo/docs/user-guide/">Usuario</a></li>
+        <li><a href="/mailord-demo/docs/developer-guide/">Desarrollo</a></li>
+        <li><a href="/mailord-demo/api/" aria-current="page">API</a></li>
+        <li><a href="/mailord-demo/slides/presentacion.pdf">Presentación (PDF)</a></li>
+      </ul>
+    </nav>
+    </div>
+  </header>
+  <!-- showcase-shell:end -->
+  <main id="contenido" class="showcase-container" tabindex="-1">
+    <header class="showcase-reference">
+      <h1>Referencia de la API</h1>
+      <p>Consulta estática del contrato OpenAPI del TFM. No hay un servidor conectado ni se aceptan credenciales.</p>
+      <p><a href="./openapi.yaml">Ver el esquema OpenAPI</a></p>
+    </header>
+    <div id="swagger-ui"></div>
+    <noscript><p>Para explorar el esquema en Swagger UI se necesita JavaScript. El archivo OpenAPI se puede abrir directamente.</p></noscript>
+  </main>
+</body>
+</html>

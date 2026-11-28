@@ -1,0 +1,3366 @@
+# yaml-language-server: $schema=../../docs/schemas/openapi-3.0.schema.json
+openapi: 3.0.3
+info:
+  title: Mailord API
+  version: 1.0.0
+  description: >-
+    Referencia estática para evaluar el TFM. Conserva rutas, esquemas,
+    respuestas y requisitos de autenticación de la revisión de origen. Los
+    textos son abreviados y no se incluyen ejemplos del entorno original. No
+    hay servidor conectado ni se envían peticiones a Mailord.
+paths:
+  /api/v1/browser-auth/csrf:
+    get:
+      operationId: bootstrapHumanBrowserCsrf
+      security: []
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+            Set-Cookie:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - csrf_token
+                properties:
+                  csrf_token:
+                    type: string
+          description: Operación correcta.
+        "406":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Formato de respuesta no aceptable.
+        "429":
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Límite de peticiones superado.
+      summary: Iniciar una sesión anónima para obtener el token CSRF
+      tags:
+        - Autenticación
+  /api/v1/browser-auth/login:
+    post:
+      operationId: loginHumanBrowser
+      security: []
+      parameters:
+        - in: header
+          name: Accept
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: X-CSRF-TOKEN
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+                  maxLength: 255
+                password:
+                  type: string
+                  format: password
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+            Set-Cookie:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - access_token
+                  - token_type
+                  - expires_in
+                properties:
+                  access_token:
+                    type: string
+                  token_type:
+                    type: string
+                    enum:
+                      - Bearer
+                  expires_in:
+                    type: integer
+                    enum:
+                      - 300
+          description: Operación correcta.
+        "401":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Autenticación necesaria o inválida.
+        "406":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Formato de respuesta no aceptable.
+        "419":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Sesión o token CSRF no válido.
+        "422":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref:
+                  "#/components/responses/ValidationError/content/applicati\
+                  on~1json/schema"
+          description: Error de validación o solicitud no procesable.
+        "429":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+            Retry-After:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Límite de peticiones superado.
+        "503":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Servicio no disponible.
+      summary: Iniciar sesión de operador desde el navegador
+      tags:
+        - Autenticación
+  /api/v1/browser-auth/refresh:
+    post:
+      operationId: refreshHumanBrowser
+      security:
+        - HumanBrowserRefreshCookie: []
+      parameters:
+        - in: header
+          name: Accept
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: X-CSRF-TOKEN
+          schema:
+            type: string
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+            Set-Cookie:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref:
+                  "#/paths/~1api~1v1~1browser-auth~1login/post/responses/20\
+                  0/content/application~1json/schema"
+          description: Operación correcta.
+        "401":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+            Set-Cookie:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Autenticación necesaria o inválida.
+        "406":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Formato de respuesta no aceptable.
+        "419":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Sesión o token CSRF no válido.
+        "429":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+            Retry-After:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Límite de peticiones superado.
+        "503":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Servicio no disponible.
+      summary: Renovar la sesión de navegador
+      tags:
+        - Autenticación
+  /api/v1/browser-auth/logout:
+    post:
+      operationId: logoutHumanBrowser
+      security:
+        - HumanBrowserRefreshCookie: []
+        - {}
+      parameters:
+        - in: header
+          name: Accept
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: X-CSRF-TOKEN
+          schema:
+            type: string
+      responses:
+        "204":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+            Set-Cookie:
+              schema:
+                type: string
+          description: Operación correcta sin contenido.
+        "406":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Formato de respuesta no aceptable.
+        "419":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Sesión o token CSRF no válido.
+        "429":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+            Retry-After:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Límite de peticiones superado.
+        "500":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Error interno.
+      summary: Cerrar la sesión de navegador
+      tags:
+        - Autenticación
+  /api/v1/auth/login:
+    post:
+      operationId: loginHumanOperator
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+                  maxLength: 255
+                password:
+                  type: string
+                  format: password
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - access_token
+                  - refresh_token
+                  - token_type
+                  - expires_in
+                properties:
+                  access_token:
+                    type: string
+                  refresh_token:
+                    type: string
+                  token_type:
+                    type: string
+                    enum:
+                      - Bearer
+                  expires_in:
+                    type: integer
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Límite de peticiones superado.
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Servicio no disponible.
+      summary: Autenticar a un operador por la API
+      tags:
+        - Autenticación
+  /api/v1/auth/refresh:
+    post:
+      operationId: refreshHumanOperatorTokens
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - refresh_token
+              properties:
+                refresh_token:
+                  type: string
+                  pattern: ^[A-Za-z0-9_-]{43}$
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - access_token
+                  - refresh_token
+                  - token_type
+                  - expires_in
+                properties:
+                  access_token:
+                    type: string
+                  refresh_token:
+                    type: string
+                  token_type:
+                    type: string
+                    enum:
+                      - Bearer
+                  expires_in:
+                    type: integer
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Límite de peticiones superado.
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Servicio no disponible.
+      summary: Renovar las credenciales de sesión de un operador
+      tags:
+        - Autenticación
+  /api/v1/auth/logout:
+    post:
+      operationId: logoutHumanOperator
+      security:
+        - HumanBearerAuth: []
+      responses:
+        "204":
+          description: Operación correcta sin contenido.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+      summary: Cerrar la sesión de un operador
+      tags:
+        - Autenticación
+  /api/v1/auth/me:
+    get:
+      operationId: getCurrentHumanOperator
+      security:
+        - HumanBearerAuth: []
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - id
+                  - name
+                  - email
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  email:
+                    type: string
+                    format: email
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+      summary: Consultar el operador autenticado
+      tags:
+        - Autenticación
+  /api/v1/human/stores:
+    get:
+      operationId: listHumanStores
+      security:
+        - HumanBearerAuth: []
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/HumanStore"
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+      summary: Listar las tiendas autorizadas para el operador
+      tags:
+        - Operador de tienda
+  /api/v1/human/stores/{storeKey}/suppressions:
+    get:
+      operationId: listHumanStoreSuppressions
+      security:
+        - HumanBearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/HumanResourceStoreKey"
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: per_page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - id
+                        - value
+                        - type
+                        - scope
+                      additionalProperties: false
+                      properties:
+                        id:
+                          type: string
+                        value:
+                          type: string
+                        type:
+                          type: string
+                          enum:
+                            - address
+                            - domain
+                        scope:
+                          type: string
+                          enum:
+                            - exact
+                            - including_subdomains
+                        can_reauthorize:
+                          type: boolean
+                          enum:
+                            - true
+                  meta:
+                    type: object
+                    required:
+                      - current_page
+                      - per_page
+                      - total
+                      - last_page
+                    additionalProperties: false
+                    properties:
+                      current_page:
+                        type: integer
+                        minimum: 1
+                      per_page:
+                        type: integer
+                        minimum: 1
+                        maximum: 100
+                      total:
+                        type: integer
+                        minimum: 0
+                      last_page:
+                        type: integer
+                        minimum: 1
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+        "422":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                  - errors
+                properties:
+                  message:
+                    type: string
+                  errors:
+                    type: object
+                    additionalProperties:
+                      type: array
+                      items:
+                        type: string
+          description: Error de validación o solicitud no procesable.
+      summary: Listar las supresiones de una tienda
+      tags:
+        - Operador de tienda
+  /api/v1/human/stores/{storeKey}/suppressions/{suppressionId}/reauthorize:
+    post:
+      operationId: reauthorizeHumanStoreUnsubscribe
+      security:
+        - HumanBearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/HumanResourceStoreKey"
+        - name: suppressionId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - confirmed
+              properties:
+                confirmed:
+                  type: boolean
+                  enum:
+                    - true
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - reauthorized
+                additionalProperties: false
+                properties:
+                  reauthorized:
+                    type: boolean
+                    enum:
+                      - true
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+        "422":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                  - errors
+                properties:
+                  message:
+                    type: string
+                  errors:
+                    type: object
+                    required:
+                      - confirmed
+                    properties:
+                      confirmed:
+                        type: array
+                        items:
+                          type: string
+          description: Error de validación o solicitud no procesable.
+      summary: Reautorizar una baja de una tienda
+      tags:
+        - Operador de tienda
+  /api/v1/human/stores/{storeKey}/active-subscriber-count:
+    get:
+      operationId: getHumanStoreActiveSubscriberCount
+      security:
+        - HumanBearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/HumanResourceStoreKey"
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - total
+                properties:
+                  total:
+                    type: integer
+                    minimum: 0
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+      summary: Consultar el recuento de suscriptores activos de una tienda
+      tags:
+        - Operador de tienda
+  /api/v1/human/stores/{storeKey}/lists:
+    get:
+      operationId: listHumanStoreMailingLists
+      security:
+        - HumanBearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/HumanResourceStoreKey"
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MailingList"
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+      summary: Listar las listas de correo de una tienda
+      tags:
+        - Operador de tienda
+    post:
+      operationId: createHumanStoreMailingList
+      security:
+        - HumanBearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/HumanResourceStoreKey"
+      requestBody:
+        $ref: "#/paths/~1api~1v1~1lists/post/requestBody"
+      responses:
+        "201":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MailingList"
+          description: Recurso creado.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+        "422":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                  - errors
+                properties:
+                  message:
+                    type: string
+                  errors:
+                    type: object
+                    additionalProperties:
+                      type: array
+                      items:
+                        type: string
+          description: Error de validación o solicitud no procesable.
+      summary: Crear una lista de correo de una tienda
+      tags:
+        - Operador de tienda
+  /api/v1/human/stores/{storeKey}/lists/{list}/subscriptions:
+    parameters:
+      - $ref: "#/components/parameters/HumanResourceStoreKey"
+      - name: list
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      operationId: listHumanStoreSubscriptions
+      security:
+        - HumanBearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: per_page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                additionalProperties: false
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - email
+                        - status
+                      additionalProperties: false
+                      properties:
+                        email:
+                          type: string
+                          format: email
+                        status:
+                          type: string
+                  meta:
+                    type: object
+                    required:
+                      - current_page
+                      - per_page
+                      - total
+                      - last_page
+                    additionalProperties: false
+                    properties:
+                      current_page:
+                        type: integer
+                        minimum: 1
+                      per_page:
+                        type: integer
+                        minimum: 1
+                        maximum: 100
+                      total:
+                        type: integer
+                        minimum: 0
+                      last_page:
+                        type: integer
+                        minimum: 1
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+        "422":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                  - errors
+                properties:
+                  message:
+                    type: string
+                  errors:
+                    type: object
+                    additionalProperties:
+                      type: array
+                      items:
+                        type: string
+          description: Error de validación o solicitud no procesable.
+      summary: Listar suscripciones de una lista de la tienda
+      tags:
+        - Operador de tienda
+    post:
+      operationId: subscribeHumanStoreContact
+      security:
+        - HumanBearerAuth: []
+      requestBody:
+        $ref: "#/paths/~1api~1v1~1lists~1{list}~1subscriptions/post/requestBody"
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+          description: Operación correcta.
+        "201":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+          description: Recurso creado.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+        "422":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                  - errors
+                properties:
+                  message:
+                    type: string
+                  errors:
+                    type: object
+                    additionalProperties:
+                      type: array
+                      items:
+                        type: string
+          description: Error de validación o solicitud no procesable.
+      summary: Suscribir un contacto a una lista de la tienda
+      tags:
+        - Operador de tienda
+  /api/v1/human/stores/{storeKey}/lists/{list}/subscriptions/status:
+    parameters:
+      - $ref: "#/components/parameters/HumanResourceStoreKey"
+      - name: list
+        in: path
+        required: true
+        schema:
+          type: integer
+    post:
+      operationId: getHumanStoreSubscriptionStatus
+      security:
+        - HumanBearerAuth: []
+      requestBody:
+        $ref: "#/paths/~1api~1v1~1lists~1{list}~1subscriptions/post/requestBody"
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+        "422":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                  - errors
+                properties:
+                  message:
+                    type: string
+                  errors:
+                    type: object
+                    additionalProperties:
+                      type: array
+                      items:
+                        type: string
+          description: Error de validación o solicitud no procesable.
+      summary: Consultar el estado de una suscripción de la tienda
+      tags:
+        - Operador de tienda
+    patch:
+      operationId: updateHumanStoreSubscriptionStatus
+      security:
+        - HumanBearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ListSubscriptionStatus"
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListSubscriptionStatus"
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Recurso no encontrado.
+        "422":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                $ref:
+                  "#/components/responses/ValidationError/content/applicati\
+                  on~1json/schema"
+          description: Error de validación o solicitud no procesable.
+      summary: Actualizar el estado de una suscripción de la tienda
+      tags:
+        - Operador de tienda
+  /api/v1/human/stores/{storeKey}/sending-identities:
+    get:
+      operationId: listHumanStoreSendingIdentities
+      security:
+        - HumanBearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/HumanResourceStoreKey"
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SendingIdentity"
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+      summary: Listar las identidades de envío de una tienda
+      tags:
+        - Operador de tienda
+    post:
+      operationId: createHumanStoreSendingIdentity
+      security:
+        - HumanBearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/HumanResourceStoreKey"
+      requestBody:
+        $ref: "#/paths/~1api~1v1~1sending-identities/post/requestBody"
+      responses:
+        "201":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SendingIdentity"
+          description: Recurso creado.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+        "422":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                  - errors
+                properties:
+                  message:
+                    type: string
+                    enum:
+                      - The given data was invalid.
+                  errors:
+                    type: object
+                    additionalProperties:
+                      type: array
+                      items:
+                        type: string
+          description: Error de validación o solicitud no procesable.
+      summary: Crear una identidad de envío de una tienda
+      tags:
+        - Operador de tienda
+  /api/v1/human/stores/{storeKey}/sending-domain:
+    parameters:
+      - $ref: "#/components/parameters/HumanResourceStoreKey"
+    get:
+      operationId: getHumanStoreSendingDomain
+      security:
+        - HumanBearerAuth: []
+      responses:
+        "200":
+          $ref: "#/components/responses/HumanStoreSendingDomain"
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+      summary: Consultar el dominio de envío de una tienda
+      tags:
+        - Operador de tienda
+    put:
+      operationId: configureHumanStoreSendingDomain
+      security:
+        - HumanBearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - sending_domain
+              properties:
+                sending_domain:
+                  type: string
+                  minLength: 1
+                  maxLength: 253
+      responses:
+        "200":
+          $ref: "#/components/responses/HumanStoreSendingDomain"
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+        "422":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                  - errors
+                properties:
+                  message:
+                    type: string
+                  errors:
+                    type: object
+                    additionalProperties:
+                      type: array
+                      items:
+                        type: string
+          description: Error de validación o solicitud no procesable.
+      summary: Configurar el dominio de envío de una tienda
+      tags:
+        - Operador de tienda
+  /api/v1/human/stores/{storeKey}/sending-identity-options:
+    get:
+      operationId: getHumanStoreSendingIdentityOptions
+      security:
+        - HumanBearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/HumanResourceStoreKey"
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - sending_domain
+                properties:
+                  sending_domain:
+                    type: string
+                    nullable: true
+                    maxLength: 253
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+      summary: Consultar opciones para una identidad de envío
+      tags:
+        - Operador de tienda
+  /api/v1/human/stores/{storeKey}:
+    get:
+      operationId: getHumanStore
+      security:
+        - HumanBearerAuth: []
+      parameters:
+        - in: path
+          name: storeKey
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                properties:
+                  data:
+                    $ref: "#/components/schemas/HumanStore"
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "404":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Recurso no encontrado.
+      summary: Consultar una tienda dentro del ámbito del operador
+      tags:
+        - Operador de tienda
+  /api/v1/status:
+    get:
+      operationId: getApiStatus
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - ok
+          description: Operación correcta.
+      summary: Consultar la disponibilidad de la API
+      tags:
+        - Estado
+  /api/v1/human/stores/{storeKey}/campaigns:
+    get:
+      operationId: listHumanCampaigns
+      security:
+        - HumanBearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/HumanResourceStoreKey"
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 2147483647
+            default: 1
+        - name: per_page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HumanCampaignCollection"
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+        "422":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                $ref:
+                  "#/components/responses/ValidationError/content/applicati\
+                  on~1json/schema"
+          description: Error de validación o solicitud no procesable.
+      summary: Listar campañas de una tienda
+      tags:
+        - Operador de tienda
+  /api/v1/human/stores/{storeKey}/campaign-drafts:
+    post:
+      operationId: createHumanCampaignDraft
+      security:
+        - HumanBearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/HumanResourceStoreKey"
+      requestBody:
+        $ref: "#/paths/~1api~1v1~1campaigns/post/requestBody"
+      responses:
+        "201":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                enum:
+                  - no-store, private
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HumanCampaignDraft"
+          description: Recurso creado.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+        "422":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                enum:
+                  - no-store, private
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                  - errors
+                properties:
+                  message:
+                    type: string
+                  errors:
+                    type: object
+                    additionalProperties:
+                      type: array
+                      items:
+                        type: string
+          description: Error de validación o solicitud no procesable.
+      summary: Crear un borrador de campaña
+      tags:
+        - Operador de tienda
+  /api/v1/human/stores/{storeKey}/campaign-drafts/{campaign}:
+    get:
+      operationId: getHumanCampaignDraft
+      security:
+        - HumanBearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/HumanResourceStoreKey"
+        - name: campaign
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                enum:
+                  - no-store, private
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HumanCampaignDraft"
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+      summary: Consultar un borrador de campaña
+      tags:
+        - Operador de tienda
+  /api/v1/human/stores/{storeKey}/campaigns/{campaignId}/send-confirmation:
+    get:
+      operationId: getHumanCampaignSendConfirmation
+      security:
+        - HumanBearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/HumanResourceStoreKey"
+        - name: campaignId
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HumanCampaignSendConfirmation"
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+      summary: Consultar los datos de confirmación de envío de una campaña
+      tags:
+        - Operador de tienda
+  /api/v1/human/stores/{storeKey}/campaigns/{campaignId}/send-execution:
+    get:
+      operationId: getHumanCampaignSendExecution
+      security:
+        - HumanBearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/HumanResourceStoreKey"
+        - name: campaignId
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HumanCampaignSendExecutionResult"
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+      summary: Consultar el estado de la ejecución de envío
+      description: >-
+        Consulta una ejecución ya registrada. No crea ejecuciones ni reenvía
+        mensajes, incluso cuando el resultado no es concluyente.
+      tags:
+        - Operador de tienda
+  /api/v1/human/stores/{storeKey}/campaigns/{campaignId}/engagement-summary:
+    get:
+      operationId: getHumanCampaignEngagementSummary
+      security:
+        - HumanBearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/HumanResourceStoreKey"
+        - name: campaignId
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HumanCampaignEngagementSummary"
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+      summary: Consultar el resumen de actividad de una campaña
+      tags:
+        - Operador de tienda
+  /api/v1/human/stores/{storeKey}/campaigns/{campaignId}/send-executions:
+    post:
+      operationId: createHumanCampaignSendExecution
+      security:
+        - HumanBearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/HumanResourceStoreKey"
+        - name: campaignId
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+                - snapshot_hash
+              properties:
+                snapshot_hash:
+                  type: string
+                  pattern: ^[a-f0-9]{64}$
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HumanCampaignSendExecution"
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+        "409":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Conflicto con el estado actual.
+        "422":
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/HumanResourceCacheControl"
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                  - errors
+                properties:
+                  message:
+                    type: string
+                  errors:
+                    type: object
+                    additionalProperties:
+                      type: array
+                      items:
+                        type: string
+          description: Error de validación o solicitud no procesable.
+      summary: Confirmar un envío de ensayo local a Mailpit
+      description: >-
+        Ensayo local y autorizado en Mailpit. Requiere confirmación
+        explícita de un superadministrador global activo o de un
+        administrador activo de la tienda, con entre 1 y 5 destinatarios
+        sintéticos preparados. Preparar destinatarios no envía correo. La
+        aceptación local no equivale a entrega al destinatario.
+      tags:
+        - Operador de tienda
+  /api/v1/human/stores/{storeKey}/campaigns/{campaignId}/preparation:
+    get:
+      operationId: getHumanCampaignPreparation
+      security:
+        - HumanBearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/HumanResourceStoreKey"
+        - name: campaignId
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                enum:
+                  - no-store, private
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HumanCampaignPreparation"
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+      summary: Consultar el estado de preparación de una campaña
+      tags:
+        - Operador de tienda
+    post:
+      operationId: prepareHumanCampaignRecipients
+      security:
+        - HumanBearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/HumanResourceStoreKey"
+        - name: campaignId
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+                - draft_version
+              properties:
+                draft_version:
+                  type: integer
+                  minimum: 1
+                  maximum: 9007199254740991
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                enum:
+                  - no-store, private
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HumanCampaignPreparation"
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+        "409":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                enum:
+                  - no-store, private
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Conflicto con el estado actual.
+        "422":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                enum:
+                  - no-store, private
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                  - errors
+                properties:
+                  message:
+                    type: string
+                  errors:
+                    type: object
+                    additionalProperties:
+                      type: array
+                      items:
+                        type: string
+          description: Error de validación o solicitud no procesable.
+      summary: Preparar los destinatarios de una campaña
+      tags:
+        - Operador de tienda
+  /api/v1/human/stores/{storeKey}/campaigns/{campaignId}:
+    delete:
+      operationId: deleteHumanCampaignDraft
+      security:
+        - HumanBearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/HumanResourceStoreKey"
+        - name: campaignId
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - draft_version
+              properties:
+                draft_version:
+                  type: integer
+                  minimum: 1
+                  maximum: 9007199254740991
+      responses:
+        "204":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                enum:
+                  - no-store, private
+          description: Operación correcta sin contenido.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+        "409":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                enum:
+                  - no-store, private
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Conflicto con el estado actual.
+        "422":
+          $ref:
+            "#/paths/~1api~1v1~1human~1stores~1{storeKey}~1campaign-drafts/\
+            post/responses/422"
+      summary: Eliminar un borrador de campaña
+      tags:
+        - Operador de tienda
+    patch:
+      operationId: updateHumanCampaignDraft
+      security:
+        - HumanBearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/HumanResourceStoreKey"
+        - name: campaignId
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref:
+                    "#/paths/~1api~1v1~1campaigns/post/requestBody/content/\
+                    application~1json/schema"
+                - type: object
+                  required:
+                    - draft_version
+                  properties:
+                    draft_version:
+                      type: integer
+                      minimum: 1
+                      maximum: 9007199254740991
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                enum:
+                  - no-store, private
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HumanCampaignDraft"
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/HumanResourceUnauthenticated"
+        "404":
+          $ref: "#/components/responses/HumanResourceNotFound"
+        "409":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+                enum:
+                  - no-store, private
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Conflicto con el estado actual.
+        "422":
+          $ref:
+            "#/paths/~1api~1v1~1human~1stores~1{storeKey}~1campaign-drafts/\
+            post/responses/422"
+      summary: Actualizar un borrador de campaña
+      tags:
+        - Operador de tienda
+  /api/v1/campaigns:
+    get:
+      operationId: listCampaigns
+      security:
+        - StoreBearerAuth: []
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Campaign"
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+      summary: Listar campañas con credenciales de tienda
+      tags:
+        - Integración de tienda
+    post:
+      operationId: createCampaign
+      security:
+        - StoreBearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - sending_identity_id
+                - mailing_list_id
+                - subject
+              properties:
+                sending_identity_id:
+                  type: integer
+                mailing_list_id:
+                  type: integer
+                subject:
+                  type: string
+                  minLength: 1
+                  maxLength: 255
+                html_content:
+                  type: string
+                  nullable: true
+                  maxLength: 100000
+                text_content:
+                  type: string
+                  nullable: true
+                  maxLength: 100000
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Campaign"
+          description: Recurso creado.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+      summary: Crear una campaña con credenciales de tienda
+      tags:
+        - Integración de tienda
+  /api/v1/campaigns/{campaign}/messages:
+    parameters:
+      - name: campaign
+        in: path
+        required: true
+        schema:
+          type: integer
+    post:
+      operationId: prepareCampaignMessages
+      security:
+        - StoreBearerAuth: []
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CampaignPreparationSummary"
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+      summary: Preparar mensajes para una campaña
+      tags:
+        - Integración de tienda
+  /api/v1/message-clicks:
+    post:
+      operationId: recordMessageClick
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - token
+              properties:
+                token:
+                  type: string
+                  minLength: 67
+                  maxLength: 67
+                  pattern: ^c1-[a-f0-9]{64}$
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                properties:
+                  data:
+                    type: object
+                    additionalProperties: false
+                    required:
+                      - destination
+                    properties:
+                      destination:
+                        type: string
+                        format: uri
+                        maxLength: 2048
+          description: Operación correcta.
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "405":
+          description: Método no permitido.
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "503":
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                properties:
+                  message:
+                    type: string
+                    enum:
+                      - Click tracking unavailable.
+          description: Servicio no disponible.
+      x-error-cache-policy: Responses carry Cache-Control no-store.
+      summary: Registrar un clic de seguimiento
+      tags:
+        - Seguimiento
+  /api/v1/message-opens:
+    post:
+      operationId: recordMessageOpen
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - token
+              properties:
+                token:
+                  type: string
+                  minLength: 67
+                  maxLength: 67
+                  pattern: ^o1-[a-f0-9]{64}$
+      responses:
+        "204":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          description: Operación correcta sin contenido.
+        "404":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Recurso no encontrado.
+        "405":
+          description: Método no permitido.
+        "422":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref:
+                  "#/components/responses/ValidationError/content/applicati\
+                  on~1json/schema"
+          description: Error de validación o solicitud no procesable.
+      summary: Registrar una apertura estimada
+      tags:
+        - Seguimiento
+  /api/v1/messages/{message}/clicks:
+    parameters:
+      - name: message
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      operationId: getMessageClicks
+      security:
+        - StoreBearerAuth: []
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                properties:
+                  data:
+                    type: object
+                    additionalProperties: false
+                    required:
+                      - message_id
+                      - links
+                    properties:
+                      message_id:
+                        type: string
+                        format: uuid
+                      links:
+                        type: array
+                        items:
+                          type: object
+                          additionalProperties: false
+                          required:
+                            - link_id
+                            - destination
+                            - total_clicks
+                            - unique_clicks
+                          properties:
+                            link_id:
+                              type: string
+                              format: uuid
+                            destination:
+                              type: string
+                              format: uri
+                              maxLength: 2048
+                            total_clicks:
+                              type: integer
+                              minimum: 0
+                            unique_clicks:
+                              type: integer
+                              enum:
+                                - 0
+                                - 1
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "405":
+          description: Método no permitido.
+      summary: Consultar los clics registrados para un mensaje
+      tags:
+        - Seguimiento
+  /api/v1/messages/{message}/opens:
+    parameters:
+      - name: message
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      operationId: getMessageEstimatedOpen
+      security:
+        - StoreBearerAuth: []
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                properties:
+                  data:
+                    type: object
+                    additionalProperties: false
+                    required:
+                      - message_id
+                      - estimated_open_observed
+                      - first_observed_at
+                    properties:
+                      message_id:
+                        type: string
+                        format: uuid
+                      estimated_open_observed:
+                        type: boolean
+                      first_observed_at:
+                        type: string
+                        format: date-time
+                        nullable: true
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "404":
+          $ref: "#/components/responses/NotFound"
+      summary: Consultar la apertura estimada de un mensaje
+      tags:
+        - Seguimiento
+  /api/v1/messages/{message}/open-tokens:
+    parameters:
+      - name: message
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      operationId: issueMessageOpenToken
+      security:
+        - StoreBearerAuth: []
+      responses:
+        "201":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - data
+                properties:
+                  data:
+                    type: object
+                    additionalProperties: false
+                    required:
+                      - token
+                      - message_id
+                    properties:
+                      token:
+                        type: string
+                        minLength: 67
+                        maxLength: 67
+                        pattern: ^o1-[a-f0-9]{64}$
+                      message_id:
+                        type: string
+                        format: uuid
+          description: Recurso creado.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "405":
+          description: Método no permitido.
+      summary: Emitir un token de apertura para un mensaje
+      tags:
+        - Seguimiento
+  /api/v1/campaigns/{campaign}/queue:
+    parameters:
+      - name: campaign
+        in: path
+        required: true
+        schema:
+          type: integer
+    post:
+      operationId: enqueueCampaignMessages
+      security:
+        - StoreBearerAuth: []
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CampaignQueueSummary"
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - message
+                  - errors
+                properties:
+                  message:
+                    type: string
+                  errors:
+                    type: object
+                    additionalProperties:
+                      type: array
+                      items:
+                        type: string
+          description: Error de validación o solicitud no procesable.
+      summary: Poner en cola los mensajes de una campaña
+      tags:
+        - Integración de tienda
+  /api/v1/sending-identities:
+    get:
+      operationId: listSendingIdentities
+      security:
+        - StoreBearerAuth: []
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SendingIdentity"
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+      summary: Listar las identidades de envío con credenciales de tienda
+      tags:
+        - Integración de tienda
+    post:
+      operationId: createSendingIdentity
+      security:
+        - StoreBearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+              properties:
+                email:
+                  type: string
+                  format: email
+                  maxLength: 255
+                display_name:
+                  type: string
+                  nullable: true
+                  maxLength: 255
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SendingIdentity"
+          description: Recurso creado.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+      summary: Crear una identidad de envío con credenciales de tienda
+      tags:
+        - Integración de tienda
+  /api/v1/lists:
+    get:
+      operationId: listMailingLists
+      security:
+        - StoreBearerAuth: []
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MailingList"
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+      summary: Listar las listas de correo con credenciales de tienda
+      tags:
+        - Integración de tienda
+    post:
+      operationId: createMailingList
+      security:
+        - StoreBearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - key
+                - name
+              properties:
+                key:
+                  type: string
+                  maxLength: 255
+                name:
+                  type: string
+                  maxLength: 255
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MailingList"
+          description: Recurso creado.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+      summary: Crear una lista de correo con credenciales de tienda
+      tags:
+        - Integración de tienda
+  /api/v1/lists/{list}/subscriptions:
+    parameters:
+      - name: list
+        in: path
+        required: true
+        schema:
+          type: integer
+    post:
+      operationId: subscribeContactToList
+      security:
+        - StoreBearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+              properties:
+                email:
+                  type: string
+                  format: email
+                  maxLength: 255
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+          description: Operación correcta.
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+          description: Recurso creado.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+      summary: Suscribir un contacto a una lista
+      tags:
+        - Integración de tienda
+  /api/v1/lists/{list}/subscriptions/status:
+    parameters:
+      - name: list
+        in: path
+        required: true
+        schema:
+          type: integer
+    post:
+      operationId: getListSubscriptionStatus
+      security:
+        - StoreBearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+              properties:
+                email:
+                  type: string
+                  format: email
+                  maxLength: 255
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+      summary: Consultar el estado de una suscripción a una lista
+      tags:
+        - Integración de tienda
+  /api/v1/lists/{list}/can-send:
+    parameters:
+      - name: list
+        in: path
+        required: true
+        schema:
+          type: integer
+    post:
+      operationId: evaluateCanSend
+      security:
+        - StoreBearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+              properties:
+                email:
+                  type: string
+                  format: email
+                  maxLength: 255
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CanSendDecision"
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+      summary: Consultar si se puede enviar un mensaje a un contacto
+      tags:
+        - Integración de tienda
+  /api/v1/unsubscriptions:
+    post:
+      operationId: unsubscribeFromStore
+      security:
+        - StoreBearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+              properties:
+                email:
+                  type: string
+                  format: email
+                  maxLength: 255
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - unsubscribed
+                properties:
+                  unsubscribed:
+                    type: boolean
+                    enum:
+                      - true
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+      summary: Registrar la baja de un contacto en una tienda
+      tags:
+        - Integración de tienda
+  /api/v1/unsubscriptions/consume:
+    post:
+      operationId: consumeUnsubscribeToken
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - token
+              properties:
+                token:
+                  type: string
+                  minLength: 1
+                  maxLength: 67
+      responses:
+        "200":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - unsubscribed
+                properties:
+                  unsubscribed:
+                    type: boolean
+                    enum:
+                      - true
+          description: Operación correcta.
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+                minimum: 1
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+          description: Límite de peticiones superado.
+      summary: Procesar una baja por token
+      tags:
+        - Integración de tienda
+  /api/v1/unsubscription-tokens:
+    post:
+      operationId: issueStoreUnsubscribeToken
+      security:
+        - StoreBearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+              properties:
+                email:
+                  type: string
+                  format: email
+                  maxLength: 255
+      responses:
+        "201":
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - token
+                properties:
+                  token:
+                    type: string
+                    minLength: 67
+                    maxLength: 67
+                    pattern: ^u1-[a-f0-9]{64}$
+          description: Recurso creado.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+      summary: Emitir un token de baja para una tienda
+      tags:
+        - Integración de tienda
+  /api/v1/suppressions:
+    post:
+      operationId: createStoreSuppression
+      security:
+        - StoreBearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SuppressionInput"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Suppression"
+          description: Operación correcta.
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Suppression"
+          description: Recurso creado.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+      summary: Registrar una supresión con credenciales de tienda
+      tags:
+        - Integración de tienda
+  /api/v1/suppressions/query:
+    post:
+      operationId: queryStoreSuppression
+      security:
+        - StoreBearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+              properties:
+                email:
+                  type: string
+                  format: email
+                  maxLength: 255
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - suppressed
+                properties:
+                  suppressed:
+                    type: boolean
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+      summary: Consultar si un contacto está suprimido
+      tags:
+        - Integración de tienda
+  /api/v1/store:
+    get:
+      operationId: getCurrentStore
+      security:
+        - StoreBearerAuth: []
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - key
+                  - name
+                properties:
+                  key:
+                    type: string
+                  name:
+                    type: string
+          description: Operación correcta.
+        "401":
+          $ref: "#/components/responses/Unauthenticated"
+      summary: Consultar la tienda autenticada
+      tags:
+        - Integración de tienda
+components:
+  parameters:
+    HumanResourceStoreKey:
+      in: path
+      name: storeKey
+      required: true
+      schema:
+        type: string
+  headers:
+    HumanResourceCacheControl:
+      schema:
+        type: string
+        enum:
+          - no-store, private
+  securitySchemes:
+    HumanBrowserRefreshCookie:
+      type: apiKey
+      in: cookie
+      name: __Host-mailord_human_refresh
+    StoreBearerAuth:
+      type: http
+      scheme: bearer
+    HumanBearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    HumanCampaignEngagementSummary:
+      type: object
+      additionalProperties: false
+      required:
+        - store_key
+        - campaign_id
+        - counts
+      properties:
+        store_key:
+          type: string
+        campaign_id:
+          type: integer
+          minimum: 1
+        counts:
+          type: object
+          additionalProperties: false
+          required:
+            - accepted_by_relay
+            - estimated_opened
+            - clicked
+          properties:
+            accepted_by_relay:
+              type: integer
+              minimum: 0
+            estimated_opened:
+              type: integer
+              minimum: 0
+            clicked:
+              type: integer
+              minimum: 0
+    HumanCampaignSendExecutionResult:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - store_key
+        - campaign_id
+        - status
+        - state
+        - stop_reason
+        - destination
+        - preparation
+        - counts
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        store_key:
+          type: string
+        campaign_id:
+          type: integer
+          minimum: 1
+        status:
+          type: string
+          enum:
+            - queued
+            - active
+            - stopped
+            - completed
+        state:
+          type: string
+          enum:
+            - queued
+            - active
+            - stopped
+            - completed
+            - interrupted
+        stop_reason:
+          type: string
+          nullable: true
+        destination:
+          type: string
+          enum:
+            - local-mailpit
+        preparation:
+          type: object
+          additionalProperties: false
+          required:
+            - considered_count
+            - prepared_count
+            - excluded_at_preparation
+          properties:
+            considered_count:
+              type: integer
+              minimum: 0
+            prepared_count:
+              type: integer
+              minimum: 0
+            excluded_at_preparation:
+              type: integer
+              minimum: 0
+        counts:
+          type: object
+          additionalProperties: false
+          required:
+            - accepted_by_relay
+            - excluded_at_send
+            - failed
+            - uncertain
+            - remaining
+            - in_flight
+          properties:
+            accepted_by_relay:
+              type: integer
+              minimum: 0
+            excluded_at_send:
+              type: integer
+              minimum: 0
+            failed:
+              type: integer
+              minimum: 0
+            uncertain:
+              type: integer
+              minimum: 0
+            remaining:
+              type: integer
+              minimum: 0
+            in_flight:
+              type: integer
+              minimum: 0
+    HumanCampaignSendExecution:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - campaign_id
+        - status
+        - snapshot_hash
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        campaign_id:
+          type: integer
+          minimum: 1
+        status:
+          type: string
+        snapshot_hash:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+    HumanCampaignSendConfirmation:
+      type: object
+      additionalProperties: false
+      required:
+        - store_key
+        - campaign_id
+        - subject
+        - sender
+        - prepared_count
+        - destination
+        - snapshot_hash
+        - execution
+      properties:
+        store_key:
+          type: string
+        campaign_id:
+          type: integer
+          minimum: 1
+        subject:
+          type: string
+        sender:
+          type: object
+          additionalProperties: false
+          required:
+            - id
+            - email
+            - display_name
+          properties:
+            id:
+              type: integer
+              minimum: 1
+            email:
+              type: string
+              format: email
+            display_name:
+              type: string
+              nullable: true
+        prepared_count:
+          type: integer
+          minimum: 0
+        destination:
+          type: string
+          enum:
+            - local-mailpit
+        snapshot_hash:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        execution:
+          anyOf:
+            - $ref: "#/components/schemas/HumanCampaignSendExecution"
+            - type: object
+              nullable: true
+              enum:
+                - null
+    HumanStore:
+      type: object
+      additionalProperties: false
+      required:
+        - key
+        - name
+      properties:
+        key:
+          type: string
+        name:
+          type: string
+    Error:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+    Campaign:
+      type: object
+      required:
+        - id
+        - sending_identity_id
+        - mailing_list_id
+        - subject
+        - html_content
+        - text_content
+        - status
+        - created_at
+      properties:
+        id:
+          type: integer
+        sending_identity_id:
+          type: integer
+        mailing_list_id:
+          type: integer
+        subject:
+          type: string
+        html_content:
+          type: string
+          nullable: true
+        text_content:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum:
+            - draft
+        created_at:
+          type: string
+          format: date-time
+    HumanCampaignCollection:
+      type: object
+      additionalProperties: false
+      required:
+        - data
+        - meta
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/HumanCampaignMetadata"
+        meta:
+          type: object
+          additionalProperties: false
+          required:
+            - current_page
+            - per_page
+            - total
+            - last_page
+          properties:
+            current_page:
+              type: integer
+              minimum: 1
+              maximum: 2147483647
+            per_page:
+              type: integer
+              minimum: 1
+              maximum: 100
+            total:
+              type: integer
+              minimum: 0
+            last_page:
+              type: integer
+              minimum: 1
+    HumanCampaignMetadata:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - subject
+        - status
+        - created_at
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        subject:
+          type: string
+        status:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+    HumanCampaignDraft:
+      allOf:
+        - $ref: "#/components/schemas/Campaign"
+        - type: object
+          required:
+            - draft_version
+          properties:
+            draft_version:
+              type: integer
+              minimum: 1
+              maximum: 9007199254740991
+    HumanCampaignPreparation:
+      type: object
+      additionalProperties: false
+      required:
+        - campaign_id
+        - status
+        - can_prepare
+        - prepared_at
+        - summary
+      properties:
+        campaign_id:
+          type: integer
+          minimum: 1
+        status:
+          type: string
+        can_prepare:
+          type: boolean
+        prepared_at:
+          type: string
+          format: date-time
+          nullable: true
+        summary:
+          type: object
+          nullable: true
+          additionalProperties: false
+          required:
+            - eligible_count
+            - excluded_count
+            - considered_count
+            - exclusions
+          properties:
+            eligible_count:
+              type: integer
+              minimum: 0
+            excluded_count:
+              type: integer
+              minimum: 0
+            considered_count:
+              type: integer
+              minimum: 0
+            exclusions:
+              type: object
+              additionalProperties: false
+              required:
+                - not_subscribed
+                - suppressed
+              properties:
+                not_subscribed:
+                  type: integer
+                  minimum: 0
+                suppressed:
+                  type: integer
+                  minimum: 0
+    CampaignPreparationSummary:
+      type: object
+      required:
+        - campaign_id
+        - status
+        - prepared_at
+        - eligible_count
+        - exclusions
+      properties:
+        campaign_id:
+          type: integer
+        status:
+          type: string
+          enum:
+            - prepared
+        prepared_at:
+          type: string
+          format: date-time
+        eligible_count:
+          type: integer
+          minimum: 0
+        exclusions:
+          type: object
+          required:
+            - not_subscribed
+            - suppressed
+          properties:
+            not_subscribed:
+              type: integer
+              minimum: 0
+            suppressed:
+              type: integer
+              minimum: 0
+    CampaignQueueSummary:
+      type: object
+      required:
+        - campaign_id
+        - status
+        - queued_count
+      properties:
+        campaign_id:
+          type: integer
+        status:
+          type: string
+          enum:
+            - queued
+        queued_count:
+          type: integer
+          minimum: 0
+    Subscription:
+      type: object
+      required:
+        - email
+        - status
+      properties:
+        email:
+          type: string
+          format: email
+        status:
+          type: string
+          enum:
+            - subscribed
+    ListSubscriptionStatus:
+      type: object
+      required:
+        - email
+        - status
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 255
+        status:
+          type: string
+          enum:
+            - subscribed
+            - unsubscribed
+    SendingIdentity:
+      type: object
+      required:
+        - id
+        - email
+        - display_name
+        - created_at
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+          format: email
+        display_name:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+    MailingList:
+      type: object
+      required:
+        - id
+        - key
+        - name
+        - created_at
+      properties:
+        id:
+          type: integer
+        key:
+          type: string
+        name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+    CanSendDecision:
+      type: object
+      required:
+        - can_send
+      properties:
+        can_send:
+          type: boolean
+        reason:
+          type: string
+          enum:
+            - not_subscribed
+            - suppressed
+    SuppressionInput:
+      type: object
+      required:
+        - type
+        - value
+      properties:
+        type:
+          type: string
+          enum:
+            - address
+            - domain
+        value:
+          type: string
+          maxLength: 255
+        scope:
+          type: string
+          enum:
+            - exact
+            - including_subdomains
+          default: exact
+    Suppression:
+      allOf:
+        - $ref: "#/components/schemas/SuppressionInput"
+  responses:
+    HumanStoreSendingDomain:
+      headers:
+        Cache-Control:
+          $ref: "#/components/headers/HumanResourceCacheControl"
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required:
+              - sending_domain
+              - can_configure_domain
+            properties:
+              sending_domain:
+                type: string
+                nullable: true
+                maxLength: 253
+              can_configure_domain:
+                type: boolean
+      description: Dominio de envío de la tienda.
+    HumanResourceUnauthenticated:
+      headers:
+        Cache-Control:
+          $ref: "#/components/headers/HumanResourceCacheControl"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+      description: Sesión de operador no autenticada.
+    HumanResourceNotFound:
+      headers:
+        Cache-Control:
+          $ref: "#/components/headers/HumanResourceCacheControl"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+      description: Recurso no encontrado en el ámbito autorizado.
+    ValidationError:
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - message
+              - errors
+            properties:
+              message:
+                type: string
+              errors:
+                type: object
+                additionalProperties:
+                  type: array
+                  items:
+                    type: string
+      description: Error de validación.
+    Unauthenticated:
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - message
+            properties:
+              message:
+                type: string
+      description: Autenticación necesaria o inválida.
+    NotFound:
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - message
+            properties:
+              message:
+                type: string
+      description: Recurso no encontrado.

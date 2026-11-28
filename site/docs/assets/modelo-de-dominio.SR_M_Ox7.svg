@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="685" viewBox="-4 -4 940 685">
+  <rect x="-4" y="-4" width="940" height="685" rx="8" fill="#fff"/>
+  <defs>
+    <marker refX="0" refY="9" markerWidth="18" markerHeight="18" orient="auto" id="only-one-start">
+      <path d="M9,0 L9,18 M15,0 L15,18" fill="none" stroke="#334461"/>
+    </marker>
+    <marker refX="30" refY="9" markerWidth="30" markerHeight="18" orient="auto" id="zero-or-one-end">
+      <circle cx="9" cy="9" r="6" fill="#ffffff" stroke="#334461"/>
+      <path d="M21,0 L21,18" fill="none" stroke="#334461"/>
+    </marker>
+    <marker refX="39" refY="18" markerWidth="57" markerHeight="36" orient="auto" id="zero-or-more-end">
+      <circle cx="9" cy="18" r="6" fill="#ffffff" stroke="#334461"/>
+      <path d="M21,18 Q39,0 57,18 Q39,36 21,18" fill="none" stroke="#334461"/>
+    </marker>
+  </defs>
+  <path d="M258.631,89L258.631,101.929Q258.631,109 251.56,109L71.071,109Q64,109 64,116.071L64,210.367" marker-start="url(#only-one-start)" marker-end="url(#zero-or-more-end)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M274.631,89L274.631,121.929Q274.631,129 267.56,129L260.415,129Q253.344,129 253.344,136.071L253.344,210.367" marker-start="url(#only-one-start)" marker-end="url(#zero-or-more-end)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M290.631,89L290.631,121.929Q290.631,129 297.702,129L457.859,129Q464.93,129 464.93,136.071L464.93,210.367" marker-start="url(#only-one-start)" marker-end="url(#zero-or-more-end)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M464.93,287.547L464.93,388.914" marker-start="url(#only-one-start)" marker-end="url(#zero-or-more-end)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M621.219,287.547L621.219,361.843Q621.219,368.914 614.148,368.914L518.673,368.914Q511.602,368.914 511.602,375.985L511.602,388.914" marker-start="url(#only-one-start)" marker-end="url(#zero-or-more-end)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M306.631,89L306.631,101.929Q306.631,109 313.702,109L790.32,109Q797.391,109 797.391,116.071L797.391,210.457" marker-start="url(#only-one-start)" marker-end="url(#zero-or-more-end)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M797.391,287.457L797.391,361.843Q797.391,368.914 790.32,368.914L745.735,368.914Q738.664,368.914 738.664,375.985L738.664,388.914" marker-start="url(#only-one-start)" marker-end="url(#zero-or-more-end)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M653.266,287.547L653.266,361.843Q653.266,368.914 660.337,368.914L698.546,368.914Q705.617,368.914 705.617,375.985L705.617,388.914" marker-start="url(#only-one-start)" marker-end="url(#zero-or-more-end)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M697.355,465.914L697.355,478.843Q697.355,485.914 690.284,485.914L478.409,485.914Q471.338,485.914 471.338,492.985L471.338,587.281" marker-start="url(#only-one-start)" marker-end="url(#zero-or-more-end)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M722.141,465.914L722.141,498.843Q722.141,505.914 715.07,505.914L692.667,505.914Q685.596,505.914 685.596,512.985L685.596,587.281" marker-start="url(#only-one-start)" marker-end="url(#zero-or-more-end)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <path d="M746.926,465.914L746.926,478.843Q746.926,485.914 753.997,485.914L856.322,485.914Q863.393,485.914 863.393,492.985L863.393,587.281" marker-start="url(#only-one-start)" marker-end="url(#zero-or-one-end)" fill="none" stroke="#334461" stroke-dasharray="0"/>
+  <g transform="translate(63.75, 159.684)">
+    <g transform="translate(0, -9)">
+      <rect x="-32.25" y="0" width="64.5" height="21.367" fill="#ffffff"/>
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="14"><tspan x="0" y="-0.1em" dy="1.1em">gestiona</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(253.094, 159.684)">
+    <g transform="translate(0, -9)">
+      <rect x="-32.25" y="0" width="64.5" height="21.367" fill="#ffffff"/>
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="14"><tspan x="0" y="-0.1em" dy="1.1em">gestiona</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(464.68, 159.684)">
+    <g transform="translate(0, -9)">
+      <rect x="-32.25" y="0" width="64.5" height="21.367" fill="#ffffff"/>
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="14"><tspan x="0" y="-0.1em" dy="1.1em">gestiona</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(464.68, 338.23)">
+    <g transform="translate(0, -9)">
+      <rect x="-32.25" y="0" width="64.5" height="21" fill="#ffffff"/>
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="14"><tspan x="0" y="-0.1em" dy="1.1em">contiene</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(621.219, 314.23)">
+    <g transform="translate(0, -9)">
+      <rect x="-19.352" y="0" width="38.703" height="21" fill="#ffffff"/>
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="14"><tspan x="0" y="-0.1em" dy="1.1em">tiene</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(797.141, 159.684)">
+    <g transform="translate(0, -9)">
+      <rect x="-32.25" y="0" width="64.5" height="21.367" fill="#ffffff"/>
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="14"><tspan x="0" y="-0.1em" dy="1.1em">gestiona</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(797.305, 338.23)">
+    <g transform="translate(0, -9)">
+      <rect x="-26.914" y="0" width="53.828" height="21.367" fill="#ffffff"/>
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="14"><tspan x="0" y="-0.1em" dy="1.1em">genera</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(653.266, 338.23)">
+    <g transform="translate(0, -9)">
+      <rect x="-23.789" y="0" width="47.578" height="21" fill="#ffffff"/>
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="14"><tspan x="0" y="-0.1em" dy="1.1em">recibe</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(471.018, 536.598)">
+    <g transform="translate(0, -9)">
+      <rect x="-28.68" y="0" width="57.359" height="21.367" fill="#ffffff"/>
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="14"><tspan x="0" y="-0.1em" dy="1.1em">registra</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(685.346, 536.598)">
+    <g transform="translate(0, -9)">
+      <rect x="-32.25" y="0" width="64.5" height="21" fill="#ffffff"/>
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="14"><tspan x="0" y="-0.1em" dy="1.1em">contiene</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(863.271, 536.598)">
+    <g transform="translate(-0.089, -9)">
+      <rect x="-56.273" y="0" width="112.758" height="21.367" fill="#ffffff"/>
+      <text y="-10.1" fill="#18263c" text-anchor="middle" font-family="Arial, sans-serif" font-size="14"><tspan x="0" y="-0.1em" dy="1.1em">puede_generar</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(282.631, 50.5)">
+    <rect x="-50" y="-38.5" width="100" height="77" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -8.5)">
+      <text y="-10.1" transform="translate(-27.414, 0)" fill="#18263c" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">STORE</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(64, 248.867)">
+    <rect x="-52" y="-38.5" width="104" height="77" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -8.5)">
+      <text y="-10.1" transform="translate(-32, 0)" fill="#18263c" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">DOMAIN</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(253.344, 248.957)">
+    <rect x="-97.344" y="-38.59" width="194.688" height="77.18" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -8.59)">
+      <text y="-10.1" transform="translate(-77.344, 0)" fill="#18263c" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">SENDING_IDENTITY</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(464.93, 248.957)">
+    <rect x="-74.242" y="-38.59" width="148.484" height="77.18" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -8.59)">
+      <text y="-10.1" transform="translate(-54.242, 0)" fill="#18263c" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">MAILING_LIST</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(488.266, 427.414)">
+    <rect x="-80.008" y="-38.5" width="160.016" height="77" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -8.5)">
+      <text y="-10.1" transform="translate(-60.008, 0)" fill="#18263c" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">SUBSCRIPTION</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(637.242, 249.047)">
+    <rect x="-58.07" y="-38.5" width="116.141" height="77" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -8.5)">
+      <text y="-10.1" transform="translate(-38.07, 0)" fill="#18263c" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">CONTACT</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(797.391, 248.957)">
+    <rect x="-62.078" y="-38.5" width="124.156" height="77" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -8.5)">
+      <text y="-10.1" transform="translate(-42.078, 0)" fill="#18263c" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">CAMPAIGN</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(722.141, 427.414)">
+    <rect x="-59.57" y="-38.5" width="119.141" height="77" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -8.5)">
+      <text y="-10.1" transform="translate(-39.57, 0)" fill="#18263c" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">MESSAGE</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(471.338, 625.871)">
+    <rect x="-90.688" y="-38.59" width="181.375" height="77.18" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -8.59)">
+      <text y="-10.1" transform="translate(-70.688, 0)" fill="#18263c" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">MESSAGE_EVENT</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(685.596, 625.871)">
+    <rect x="-83.57" y="-38.59" width="167.141" height="77.18" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -8.59)">
+      <text y="-10.1" transform="translate(-63.57, 0)" fill="#18263c" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">TRACKING_LINK</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(863.393, 625.781)">
+    <rect x="-54.227" y="-38.5" width="108.453" height="77" fill="#e8eefb" stroke="#49638a"/>
+    <g transform="translate(0, -8.5)">
+      <text y="-10.1" transform="translate(-34.227, 0)" fill="#18263c" font-family="Arial, sans-serif" font-size="16"><tspan x="0" y="-0.1em" dy="1.1em">BOUNCE</tspan></text>
+    </g>
+  </g>
+</svg>

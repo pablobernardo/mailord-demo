@@ -1,0 +1,15 @@
+{
+  "name": "mailord-public-documentation",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "vitepress build"
+  },
+  "dependencies": {
+    "vitepress": "2.0.0-alpha.20",
+    "vue": "3.5.44"
+  }
+}

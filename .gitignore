@@ -1,0 +1,10 @@
+.atl/
+.codegraph/
+.ruff_cache/
+/exports/
+/preview/
+/dist/
+.DS_Store
+/docs/showcase/vitepress/node_modules/
+/docs/showcase/vitepress/.vitepress/cache/
+/docs/showcase/vitepress/.vitepress/dist/

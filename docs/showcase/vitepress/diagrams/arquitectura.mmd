@@ -1,0 +1,18 @@
+flowchart LR
+    Store[Tienda] --> Connector[Conector PHP]
+    Connector --> API[API de Mail Core]
+    API --> Lists[Listas y suscripciones]
+    API --> Campaigns[Campañas y mensajes]
+    Campaigns --> Queue[Cola]
+    Queue --> Delivery[Servidor SMTP configurable]
+    Delivery --> Recipient[Destinatario]
+    Recipient --> Tracking[Aperturas y clics]
+    Tracking --> Events[Eventos de mensaje]
+    DSN[Aviso de rebote] --> IMAP[IMAP]
+    IMAP --> Raw[Mensaje original completo]
+    Raw --> Ingestion[Ingesta y persistencia en Mail Core]
+    Ingestion --> Correlation[Correlación con el mensaje saliente]
+    Correlation --> Processing[Clasificación y acciones]
+    Processing --> Events
+    Processing --> Suppressions[Supresiones]
+    Events --> Stats[Estadísticas]

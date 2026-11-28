@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Escaparate del TFM de Mailord: diseño, guías, API y evidencias del laboratorio local.">
+  <title>Mailord · Trabajo de Fin de Máster</title>
+  <link rel="icon" href="./slides/mailord-symbol-white.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/showcase.css">
+</head>
+<body class="showcase-screen showcase-home">
+  <!-- showcase-shell:start -->
+  <a class="showcase-skip" href="#contenido">Saltar al contenido</a>
+  <header class="showcase-header">
+    <div class="showcase-header-inner">
+      <a class="showcase-brand" href="/mailord-demo/"><img src="/mailord-demo/slides/mailord-logo-white.svg" alt="Mailord · Inicio"></a>
+    <nav aria-label="Navegación del escaparate">
+      <ul class="showcase-nav-list">
+        <li><a href="/mailord-demo/" aria-current="page">Inicio</a></li>
+        <li><a href="/mailord-demo/docs/">Documentación</a></li>
+        <li><a href="/mailord-demo/docs/user-guide/">Usuario</a></li>
+        <li><a href="/mailord-demo/docs/developer-guide/">Desarrollo</a></li>
+        <li><a href="/mailord-demo/api/">API</a></li>
+        <li><a href="/mailord-demo/slides/presentacion.pdf">Presentación (PDF)</a></li>
+      </ul>
+    </nav>
+    </div>
+  </header>
+  <!-- showcase-shell:end -->
+  <main id="contenido" class="showcase-container" tabindex="-1">
+    <section class="showcase-hero" aria-labelledby="titulo">
+      <div>
+        <p class="showcase-kicker">Trabajo de Fin de Máster / Pablo Bernardo</p>
+        <h1 id="titulo">Correo multitienda.<br>Un núcleo común.</h1>
+        <p class="showcase-lead">Mailord separa las reglas de correo del transporte: cada tienda mantiene su contexto y Mail Core registra qué se prepara, qué se envía y qué resultado se observa.</p>
+        <div class="showcase-actions">
+          <a class="showcase-button" href="./docs/guia-de-evaluacion.html">Empezar la evaluación <span aria-hidden="true">↗</span></a>
+          <a class="showcase-button showcase-button-secondary" href="./slides/presentacion.pdf">Ver presentación (PDF)</a>
+        </div>
+      </div>
+      <aside class="showcase-flow" aria-labelledby="flujo">
+        <h2 id="flujo" class="showcase-kicker">Qué puedes comprobar en la demo</h2>
+        <ol>
+          <li><span>01</span><div><strong>Tienda</strong><p>Alta registrada en la lista de la tienda correspondiente.</p></div></li>
+          <li><span>02</span><div><strong>Mail Core</strong><p>Preparar destinatarios no envía correo.</p></div></li>
+          <li><span>03</span><div><strong>Mailpit</strong><p>Un envío confirmado capturado en el receptor local.</p></div></li>
+        </ol>
+        <p class="showcase-flow-note">La captura no demuestra entrega a un buzón externo.</p>
+      </aside>
+    </section>
+
+    <section class="showcase-resources" aria-labelledby="materiales">
+      <div class="showcase-section-title">
+        <h2 id="materiales">Materiales de evaluación</h2>
+        <a href="./docs/hoja-de-ruta.html">Estado y roadmap <span aria-hidden="true">↗</span></a>
+      </div>
+      <ul class="showcase-resource-list">
+        <li><a href="./docs/user-guide/"><span class="showcase-kicker">01 / Operar</span><strong>Guía de usuario</strong><span>Acceso a Admin, tiendas, suscripciones y campaña local.</span><span aria-hidden="true" class="showcase-arrow">↗</span></a></li>
+        <li><a href="./docs/developer-guide/"><span class="showcase-kicker">02 / Integrar</span><strong>Guía de desarrollo</strong><span>Responsabilidades, conectores y verificación del contrato.</span><span aria-hidden="true" class="showcase-arrow">↗</span></a></li>
+        <li><a href="./api/"><span class="showcase-kicker">03 / Consultar</span><strong>Referencia API</strong><span>Contrato OpenAPI de solo lectura, sin servidor conectado.</span><span aria-hidden="true" class="showcase-arrow">↗</span></a></li>
+        <li><a href="./slides/presentacion.pdf"><span class="showcase-kicker">04 / Presentar</span><strong>Presentación de la defensa (PDF)</strong><span>13 diapositivas sobre diseño, decisiones y evidencia local.</span><span aria-hidden="true" class="showcase-arrow">↗</span></a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="showcase-footer showcase-container">
+    <p>Escaparate estático del TFM. El acceso al código y a las evidencias privadas se facilita por separado.</p>
+    <a href="./slides/presentacion.pdf">Presentación (PDF)</a>
+  </footer>
+</body>
+</html>

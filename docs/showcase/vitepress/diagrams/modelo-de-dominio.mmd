@@ -1,0 +1,12 @@
+erDiagram
+    STORE ||--o{ DOMAIN : gestiona
+    STORE ||--o{ SENDING_IDENTITY : gestiona
+    STORE ||--o{ MAILING_LIST : gestiona
+    MAILING_LIST ||--o{ SUBSCRIPTION : contiene
+    CONTACT ||--o{ SUBSCRIPTION : tiene
+    STORE ||--o{ CAMPAIGN : gestiona
+    CAMPAIGN ||--o{ MESSAGE : genera
+    CONTACT ||--o{ MESSAGE : recibe
+    MESSAGE ||--o{ MESSAGE_EVENT : registra
+    MESSAGE ||--o{ TRACKING_LINK : contiene
+    MESSAGE ||--o| BOUNCE : puede_generar
