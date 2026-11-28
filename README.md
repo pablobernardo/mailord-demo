@@ -1,17 +1,33 @@
 # Mailord · Escaparate del TFM
 
-Este repositorio prepara el sitio público de presentación de Mailord. El código
-y la evidencia técnica privada permanecen en el repositorio de origen.
+El escaparate reúne la documentación del TFM, la referencia OpenAPI de solo
+lectura y la presentación de la defensa en PDF. No ejecuta Mailord ni requiere
+acceso a su repositorio privado.
 
-La URL prevista, cuando se active GitHub Pages, es
-[https://pablobernardo.github.io/mailord-demo/](https://pablobernardo.github.io/mailord-demo/).
-El candidato local de `site/` reúne la documentación del TFM, una referencia
-OpenAPI de solo lectura y la presentación de la defensa en PDF. No está desplegado y
-no ejecuta el sistema Mailord.
+## Revisar en GitHub Pages
 
-## Revisar el candidato
+Con Pages desplegado, abre el [escaparate público](https://pablobernardo.github.io/mailord-demo/).
+No necesitas instalar nada ni iniciar sesión. Si la URL aún devuelve 404,
+puedes seguir los pasos de revisión local.
 
-Desde la raíz del repositorio, con Python 3 y rsync:
+| Para revisar | Abre |
+| --- | --- |
+| Por dónde empezar y qué flujos están verificados | [Guía de evaluación](https://pablobernardo.github.io/mailord-demo/docs/guia-de-evaluacion.html) |
+| Arquitectura y guías de usuario y desarrollo | [Documentación](https://pablobernardo.github.io/mailord-demo/docs/) |
+| Contrato HTTP, sin ejecutar operaciones | [Referencia OpenAPI](https://pablobernardo.github.io/mailord-demo/api/) |
+| Diapositivas de la defensa | [Presentación en PDF](https://pablobernardo.github.io/mailord-demo/slides/presentacion.pdf) |
+
+## Revisar en local
+
+Necesitas Git, Python 3 y `rsync`. Si aún no tienes una copia del historial
+público, clónalo en una carpeta nueva:
+
+```sh
+git clone https://github.com/pablobernardo/mailord-demo.git mailord-demo-public
+cd mailord-demo-public
+```
+
+Desde la raíz de esa copia, ejecuta:
 
 ```sh
 preview="$(mktemp -d)"
@@ -20,24 +36,17 @@ rsync -a --exclude='.DS_Store' site/ "$preview/mailord-demo/"
 python3 -m http.server 8080 --bind 127.0.0.1 --directory "$preview"
 ```
 
-Abre [la portada local](http://127.0.0.1:8080/mailord-demo/) y empieza por la
-[guía de evaluación](http://127.0.0.1:8080/mailord-demo/docs/guia-de-evaluacion.html).
-Desde allí puedes consultar los recorridos de alta y campaña local y el roadmap.
-La [guía de usuario](http://127.0.0.1:8080/mailord-demo/docs/user-guide/) cubre
-Admin, suscripciones, bajas y campañas. La [guía de desarrollo](http://127.0.0.1:8080/mailord-demo/docs/developer-guide/)
-explica cómo integrar una tienda y comprobar el contrato. El menú permite
-volver a Inicio o pasar a otra sección desde un enlace directo. Dentro de
-Documentación, **Buscar** encuentra texto en las guías y recorridos sin enviar
-consultas fuera del navegador.
-Prueba también el [acceso directo a la arquitectura](http://127.0.0.1:8080/mailord-demo/docs/arquitectura.html)
-y a la [presentación en PDF](http://127.0.0.1:8080/mailord-demo/slides/presentacion.pdf).
+Abre [http://127.0.0.1:8080/mailord-demo/](http://127.0.0.1:8080/mailord-demo/).
+El prefijo `/mailord-demo/` reproduce la ruta de Pages. No abras `index.html`
+como archivo: el buscador y Swagger cargan recursos por HTTP. Si cambias
+`site/`, detén el servidor con Ctrl+C y repite el bloque para servir la nueva
+copia. Si el puerto 8080 está ocupado, cambia el puerto en el comando y en la URL.
 
-Si ya tenías una previsualización en marcha, sigue sirviendo su propia
-instantánea. Detén ese servidor antes de repetir los comandos, o usa otro
-puerto libre y cámbialo también en la URL.
+## Publicación y acceso al código
 
-El [procedimiento de preparación y revisión](docs/publication.md) explica
-cómo actualizar los artefactos y qué revisar antes de publicar.
+GitHub Pages sirve solo `site/`. Quien mantenga el escaparate puede seguir el
+[procedimiento de publicación](docs/publication.md) para revisar los cambios y
+lanzar el despliegue manual desde `main`.
 
 El profesor recibe por un canal privado la invitación al repositorio original,
 su enlace directo y la revisión exacta que debe evaluar.

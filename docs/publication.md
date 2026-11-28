@@ -158,10 +158,19 @@ Incorpora después únicamente los archivos que hayan pasado estas comprobacione
 
 ## 4. Separa la publicación del acceso privado
 
-Solo cuando se autorice publicar, configura Pages para desplegar el candidato
-revisado desde `site/`, sin procesamiento de Jekyll, y repite la comprobación
-bajo `/mailord-demo/` en una ventana sin sesión. No hay workflow de
-despliegue ni sincronización configurados.
+Solo cuando se autorice publicar:
+
+1. Verifica que el candidato revisado está en `main` de `mailord-demo`. En
+   **Settings → Pages**, la fuente de publicación debe ser **GitHub Actions**.
+2. En **Actions → Desplegar escaparate en GitHub Pages**, pulsa **Run workflow**
+   y elige `main`. El [workflow](../.github/workflows/pages.yml) empaqueta solo
+   `site/`, sin Jekyll, sin reconstruir los artefactos y sin acceder al
+   repositorio privado. Un push por sí solo no lanza el despliegue.
+3. Confirma que el despliegue finaliza y verifica la portada, las guías, la
+   referencia OpenAPI y el PDF bajo
+   [la URL pública](https://pablobernardo.github.io/mailord-demo/) en una
+   ventana sin sesión. Repite las comprobaciones de recursos de la sección
+   anterior.
 
 No uses para la primera publicación un historial que incluya el bundle web
 anterior de Slidev. Borrarlo del árbol final no lo elimina de los commits
