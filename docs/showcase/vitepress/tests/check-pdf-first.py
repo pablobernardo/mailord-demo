@@ -1,9 +1,9 @@
 """Verify the PDF-only presentation, video redirect and common footer in a built site."""
 
 import argparse
+import re
 from html.parser import HTMLParser
 from pathlib import Path
-import re
 from urllib.parse import urljoin
 
 BASE = '/mailord-demo/'
@@ -14,6 +14,8 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.hrefs = []
+        self.video_destinations = []
+        self.icons = []
         self.footer_links = []
         self.refresh = []
         self.has_player = False
@@ -26,8 +28,12 @@ class Page(HTMLParser):
             self.in_footer = True
         if tag == 'a' and attrs.get('href'):
             self.hrefs.append(attrs['href'])
+            if attrs.get('id') == 'video-destino':
+                self.video_destinations.append(attrs['href'])
             if self.in_footer:
                 self.footer_links.append(attrs['href'])
+        if tag == 'link' and attrs.get('rel') == 'icon':
+            self.icons.append(attrs.get('href', ''))
         if tag == 'meta' and attrs.get('http-equiv') == 'refresh':
             self.refresh.append(attrs.get('content', ''))
         if tag in {'script', 'iframe', 'video'}:
@@ -52,7 +58,18 @@ def check(root):
     video_redirect = Page(root / 'video/index.html')
     assert not video_redirect.has_player and len(video_redirect.refresh) == 1
     target = re.fullmatch(r'0; url=(https://youtu\.be/[A-Za-z0-9_-]{11})', video_redirect.refresh[0])
-    assert target and video_redirect.hrefs == [target[1]], 'Destino fijo de YouTube y enlace manual deben coincidir'
+    assert target and video_redirect.video_destinations == [target[1]], (
+        'La redirección de YouTube debe coincidir con el enlace #video-destino'
+    )
+    video_url = BASE + 'video/'
+    assert [urljoin(video_url, href) for href in video_redirect.hrefs] == [target[1], BASE], (
+        'La ruta de vídeo debe enlazar en orden a YouTube y a la portada'
+    )
+    icon = 'slides/mailord-symbol-white.svg'
+    assert [urljoin(video_url, href) for href in video_redirect.icons] == [BASE + icon], (
+        'La ruta de vídeo debe reutilizar el icono de la presentación'
+    )
+    assert (root / icon).is_file(), f'Falta el icono compartido: {icon}'
 
     for obsolete in ('slidev-mit.txt', 'slidev-theme-default-mit.txt', 'mermaid-mit.txt'):
         assert not (root / 'licenses' / obsolete).exists(), obsolete
